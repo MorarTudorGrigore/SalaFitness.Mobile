@@ -1,0 +1,60 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="SalaFitness.Mobile.MainPage"
+             Title="Programări Sala"
+             BackgroundColor="#f8f9fa">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="20" Spacing="20">
+
+            <Label Text="Lista Programărilor" 
+                   FontSize="22" 
+                   FontAttributes="Bold" 
+                   TextColor="#1b6ec2"
+                   HorizontalOptions="Center"/>
+
+            <CollectionView x:Name="AppointmentsView" HeightRequest="250">
+                <CollectionView.ItemTemplate>
+                    <DataTemplate>
+                        <Frame BorderColor="#1b6ec2" Margin="0,5" Padding="10" CornerRadius="8" BackgroundColor="White">
+                            <VerticalStackLayout>
+                                <Label Text="{Binding MemberName}" FontAttributes="Bold" FontSize="16" TextColor="Black"/>
+                                <Label Text="{Binding Details}" FontSize="14" TextColor="Gray" />
+                            </VerticalStackLayout>
+                        </Frame>
+                    </DataTemplate>
+                </CollectionView.ItemTemplate>
+            </CollectionView>
+
+            <BoxView Color="Gray" HeightRequest="1" Opacity="0.5" />
+
+            <Label Text="Fă o programare nouă:" FontSize="18" FontAttributes="Bold" TextColor="Black"/>
+
+            <VerticalStackLayout Spacing="10">
+                <Label Text="Data:" TextColor="Gray"/>
+                <DatePicker x:Name="AppointmentDatePicker" 
+                            Format="dd/MM/yyyy" 
+                            MinimumDate="01/01/2023" />
+
+                <Label Text="Ora:" TextColor="Gray"/>
+                <TimePicker x:Name="AppointmentTimePicker" 
+                            Format="HH:mm" />
+            </VerticalStackLayout>
+
+            <Button Text="Adaugă Programare" 
+                    Clicked="OnAddAppointmentClicked"
+                    BackgroundColor="#1b6ec2" 
+                    TextColor="White"
+                    CornerRadius="10"
+                    FontAttributes="Bold"/>
+
+            <Button Text="Verifică Notificări (24h)" 
+                    Clicked="OnSendNotificationClicked"
+                    BackgroundColor="Gray" 
+                    TextColor="White" 
+                    CornerRadius="10"/>
+
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>
